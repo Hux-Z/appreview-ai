@@ -1,0 +1,45 @@
+// Prisma Schema for AppReview AI-Insight
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("POSTGRES_PRISMA_URL") // 由 Vercel 自动注入
+  directUrl = env("POSTGRES_URL_NON_POOLING") // 用于 Prisma Migrate
+}
+
+// 追踪的应用信息
+model App {
+  id          String   @id @default(cuid())
+  appleAppId  String   // App Store 上的数字 ID
+  name        String
+  country     String   // 国家/地区代码，如 'us', 'cn'
+  iconUrl     String?  // 应用图标 URL
+  reviews     Review[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([appleAppId, country]) // 确保同一应用同一国家只添加一次
+}
+
+// 存储的用户评价
+model Review {
+  id            String   @id @default(cuid())
+  appleReviewId String   @unique // 苹果官方的评价 ID，用于防止重复抓取
+  title         String
+  content       String   @db.Text
+  rating        Int      // 星级 1-5
+  version       String   // 应用版本
+  author        String
+  publishedAt   DateTime
+
+  appId         String
+  app           App      @relation(fields: [appId], references: [id], onDelete: Cascade)
+
+  createdAt     DateTime @default(now())
+
+  @@index([appId, publishedAt]) // 优化按应用和时间查询
+  @@index([rating]) // 优化按星级筛选
+}
