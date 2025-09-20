@@ -1,7 +1,8 @@
 {
   "/_not-found/page": "app/_not-found/page.js",
-  "/api/apps/[id]/route": "app/api/apps/[id]/route.js",
   "/api/apps/route": "app/api/apps/route.js",
+  "/api/apps/[id]/route": "app/api/apps/[id]/route.js",
+  "/api/apps/search/route": "app/api/apps/search/route.js",
   "/api/cron/fetch-reviews/route": "app/api/cron/fetch-reviews/route.js",
   "/api/reviews/route": "app/api/reviews/route.js",
   "/apps/page": "app/apps/page.js",

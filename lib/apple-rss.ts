@@ -14,6 +14,43 @@ interface AppStoreApp {
   iconUrl?: string
 }
 
+interface SearchResult {
+  appId: string
+  name: string
+  iconUrl?: string
+  artist: string
+  description?: string
+}
+
+export async function searchAppsFromiTunes(query: string, country: string): Promise<SearchResult[]> {
+  try {
+    const response = await fetch(
+      `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&country=${country}&entity=software&limit=20`
+    )
+
+    if (!response.ok) {
+      throw new Error(`iTunes Search API error: ${response.status}`)
+    }
+
+    const data = await response.json()
+
+    if (data.resultCount === 0) {
+      return []
+    }
+
+    return data.results.map((app: any) => ({
+      appId: app.trackId.toString(),
+      name: app.trackName,
+      iconUrl: app.artworkUrl512 || app.artworkUrl100,
+      artist: app.artistName,
+      description: app.description,
+    }))
+  } catch (error) {
+    console.error('Error searching apps from iTunes:', error)
+    return []
+  }
+}
+
 export async function fetchAppInfoFromiTunes(appId: string, country: string): Promise<AppStoreApp | null> {
   try {
     const response = await fetch(

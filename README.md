@@ -120,10 +120,23 @@ appreview-ai/
 
 ### Adding Apps to Track
 
+You can add apps to track using two methods:
+
+#### Method 1: Search by App Name (Recommended)
 1. Go to the Apps page (`/apps`)
-2. Enter the Apple App ID (found in the App Store URL)
-3. Select the country/region
-4. Click "Add App"
+2. Click "Search by Name" button to switch to search mode
+3. Enter the app name (e.g., "WeChat", "TikTok", "Instagram")
+4. Select the country/region
+5. Click "Search Apps" to see results
+6. Browse through the search results and click "Select" on the desired app
+7. The app will be automatically added with the correct App ID
+
+#### Method 2: Manual Entry with Apple App ID
+1. Go to the Apps page (`/apps`)
+2. Ensure you're in "Manual Entry" mode (default)
+3. Enter the Apple App ID (found in the App Store URL)
+4. Select the country/region
+5. Click "Add App"
 
 The system will immediately fetch the app information and start tracking reviews.
 
