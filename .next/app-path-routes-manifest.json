@@ -1,0 +1,10 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/api/apps/[id]/route": "/api/apps/[id]",
+  "/api/apps/route": "/api/apps",
+  "/api/cron/fetch-reviews/route": "/api/cron/fetch-reviews",
+  "/api/reviews/route": "/api/reviews",
+  "/apps/page": "/apps",
+  "/page": "/",
+  "/reviews/page": "/reviews"
+}

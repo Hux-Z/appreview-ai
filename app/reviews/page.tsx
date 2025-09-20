@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 
 interface Review {
@@ -26,7 +26,7 @@ interface ReviewsResponse {
   offset: number
 }
 
-export default function ReviewsPage() {
+function ReviewsContent() {
   const searchParams = useSearchParams()
   const appId = searchParams.get('appId')
 
@@ -183,5 +183,13 @@ export default function ReviewsPage() {
         )}
       </div>
     </div>
+  )
+}
+
+export default function ReviewsPage() {
+  return (
+    <Suspense fallback={<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"><div className="text-center">Loading...</div></div>}>
+      <ReviewsContent />
+    </Suspense>
   )
 }
